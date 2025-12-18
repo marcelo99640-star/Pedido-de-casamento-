@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>💍 Uma pergunta importante</title>
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  background:#ffd6e0;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-family:Arial, sans-serif;
+}
+
+.card{
+  background:#fff;
+  padding:25px;
+  border-radius:20px;
+  text-align:center;
+  width:90%;
+  max-width:350px;
+}
+
+.area{
+  position:relative;
+  height:140px;
+}
+
+button{
+  padding:14px 22px;
+  font-size:18px;
+  border:none;
+  border-radius:25px;
+}
+
+#sim{
+  background:#4CAF50;
+  color:#fff;
+}
+
+#nao{
+  background:#ff4d4d;
+  color:#fff;
+  position:absolute;
+  left:140px;
+  top:70px;
+}
+#resposta{
+  display:none;
+  margin-top:15px;
+  font-size:20px;
+}
+</style>
+</head>
+
+<body>
+<div class="card">
+  <h1>Você quer se casar comigo? 💍</h1>
+  <p>Escolhe com carinho… 😌</p>
+
+  <div class="area">
+    <button id="sim">Sim 💖</button>
+    <button id="nao">Não 🙈</button>
+  </div>
+
+  <div id="resposta">
+    EU SABIAAA 😍💍<br>Te amo!
+  </div>
+</div>
+
+<script>
+const nao = document.getElementById("nao");
+const sim = document.getElementById("sim");
+const resposta = document.getElementById("resposta");
+
+function fugir(){
+  nao.style.left = Math.random()*220 + "px";
+  nao.style.top = Math.random()*90 + "px";
+}
+
+nao.addEventListener("touchstart", fugir);
+nao.addEventListener("mouseover", fugir);
+
+sim.onclick = ()=>{
+  resposta.style.display = "block";
+};
+</script>
+</body>
+</html>
